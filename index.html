@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MR ANKIT KUMAR FILES — Office Section Vault</title>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/hyperformula@2.7.0/dist/hyperformula.full.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -40,7 +41,6 @@
       overflow-x: hidden;
     }
 
-    /* AUTH SCREEN */
     #login-screen {
       min-height: 100vh;
       display: flex;
@@ -88,10 +88,7 @@
       margin-bottom: 22px;
     }
 
-    .field {
-      margin-bottom: 15px;
-    }
-
+    .field { margin-bottom: 15px; }
     .field label {
       display: block;
       font-size: 12px;
@@ -161,12 +158,6 @@
     }
     .btn-purple:hover { filter: brightness(1.08); }
 
-    .btn-amber {
-      background: linear-gradient(135deg, #d97706, #f59e0b);
-      color: #1f1202;
-    }
-    .btn-amber:hover { filter: brightness(1.07); }
-
     .btn-ghost {
       background: rgba(30, 46, 82, 0.72);
       color: var(--text);
@@ -200,11 +191,9 @@
       word-break: break-word;
     }
 
-    /* WORKSPACE SHELL */
     #app-screen { display: none; min-height: 100vh; }
     .app-wrap { max-width: 1280px; margin: 0 auto; padding: 18px 18px 44px; }
 
-    /* 3-LINE TOP HEADER + PROFILE BUTTON */
     .top-brand-bar {
       display: flex;
       align-items: center;
@@ -261,7 +250,6 @@
       cursor: pointer;
       flex-shrink: 0;
     }
-    .profile-pill-btn:hover { filter: brightness(1.12); }
 
     .avatar-dot {
       width: 28px;
@@ -276,7 +264,6 @@
       justify-content: center;
     }
 
-    /* 4 EDITABLE OFFICE SECTION TABS (EACH OPENS ITS OWN SEPARATE SECTION PAGE) */
     .section-tabs-header {
       display: flex;
       align-items: center;
@@ -392,9 +379,7 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .rename-btn:hover { background: rgba(255, 255, 255, 0.14); }
 
-    /* SEPARATE SECTION PAGE VIEW */
     .section-page-panel {
       background: linear-gradient(165deg, rgba(19, 30, 54, 0.96), rgba(11, 18, 34, 0.98));
       border: 1px solid var(--border-strong);
@@ -555,7 +540,6 @@
       border-top: 1px solid rgba(148, 163, 184, 0.14);
     }
 
-    /* BOTTOM DETAILS STRIP */
     .bottom-details-card {
       margin-top: 24px;
       padding: 15px 18px;
@@ -578,7 +562,6 @@
     }
     .bottom-details-item strong { color: #e2e8f0; }
 
-    /* MODALS */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -611,7 +594,6 @@
       line-height: 1.6;
     }
 
-    /* FULL-SCREEN EXCEL EDITOR MODAL */
     #editor-modal {
       padding: 8px;
       flex-direction: column;
@@ -670,7 +652,6 @@
       font-size: 13px;
       outline: none;
     }
-    .formula-input:focus { border-color: #38bdf8; }
 
     .excel-tabs-bar {
       padding: 7px 16px;
@@ -741,6 +722,11 @@
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis; outline: none;
     }
 
+    table.full-sheet td.grid-cell.formula-cell {
+      color: #6ee7b7;
+      font-weight: 600;
+    }
+
     table.full-sheet td.grid-cell:focus {
       background: #172554; outline: 2px solid #38bdf8; outline-offset: -2px;
       white-space: pre-wrap; overflow: visible; z-index: 4; position: relative;
@@ -759,7 +745,6 @@
 </head>
 <body>
 
-  <!-- AUTH SCREEN -->
   <div id="login-screen">
     <form class="auth-card" id="auth-form" novalidate>
       <div class="auth-badge">✨ OFFICE SECTION VAULT</div>
@@ -790,11 +775,8 @@
     </form>
   </div>
 
-  <!-- MAIN WORKSPACE -->
   <div id="app-screen">
     <div class="app-wrap">
-
-      <!-- 3-LINE TOP HEADER + PROFILE BUTTON -->
       <header class="top-brand-bar">
         <div class="brand-three-lines">
           <div class="brand-line-1">MR ANKIT KUMAR FILES</div>
@@ -808,13 +790,11 @@
         </button>
       </header>
 
-      <!-- 4 EDITABLE SECTION TABS (CLICK ANY SECTION TO OPEN ITS SEPARATE PAGE VIEW) -->
       <div class="section-tabs-header">
         <span class="section-tabs-label">4 Office Section Pages (Tap a section to open • Tap Rename to edit name)</span>
       </div>
       <section class="four-sections-grid" id="four-sections-grid"></section>
 
-      <!-- ACTIVE SECTION PAGE -->
       <main class="section-page-panel" id="active-section-page">
         <div class="section-page-head">
           <div>
@@ -829,12 +809,11 @@
         </div>
 
         <div class="section-top-tools">
-          <!-- UPLOAD BOX FOR SELECTED SECTION -->
           <div class="sub-box">
             <div class="sub-box-title">↑ Upload File to Section</div>
             <div class="drop-area" id="drop-zone">
               <div class="drop-main">Tap here to choose a file or drag &amp; drop</div>
-              <div class="drop-hint">.xlsx, .xls, .csv, .pdf, .txt, images (Max 850 KB)</div>
+              <div class="drop-hint">.xlsx, .xls, .csv, .pdf, .txt, images (Under 1 MB • Recommended &le; 760 KB)</div>
               <div class="picked-file-badge" id="selected-file-label"></div>
               <input type="file" id="file-input" style="display:none;" />
             </div>
@@ -846,7 +825,6 @@
             <div class="msg-line" id="upload-feedback" style="text-align:left;"></div>
           </div>
 
-          <!-- CREATE EXCEL SHEET BOX FOR SELECTED SECTION -->
           <div class="sub-box">
             <div class="sub-box-title">+ Create New Sheet in Section</div>
             <div class="create-stack">
@@ -857,7 +835,6 @@
           </div>
         </div>
 
-        <!-- FILES INSIDE THIS SECTION ONLY -->
         <div>
           <div class="files-list-header">
             <div style="font-size:15px; font-weight:800; color:#fff;">
@@ -869,7 +846,6 @@
         </div>
       </main>
 
-      <!-- BOTTOM DETAILS -->
       <footer class="bottom-details-card">
         <div class="bottom-details-left">
           <span class="bottom-details-item"><strong>Account:</strong> <span id="footer-email">-</span></span>
@@ -879,11 +855,9 @@
         </div>
         <div id="footer-sync-status">Cloud Sync Ready</div>
       </footer>
-
     </div>
   </div>
 
-  <!-- RENAME SECTION MODAL -->
   <div class="modal-backdrop" id="rename-modal">
     <div class="small-modal-card">
       <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
@@ -901,7 +875,6 @@
     </div>
   </div>
 
-  <!-- PROFILE MODAL -->
   <div class="modal-backdrop" id="profile-modal">
     <div class="small-modal-card">
       <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
@@ -931,14 +904,13 @@
     </div>
   </div>
 
-  <!-- FULL-SCREEN EXCEL EDITOR MODAL -->
   <div class="modal-backdrop" id="editor-modal">
     <div class="excel-shell">
       <div class="excel-topbar">
         <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
           <strong id="editor-filename" style="font-size:14.5px; color:#fff;">Sheet.xlsx</strong>
           <span id="editor-section-tag" class="chip-sec">Section</span>
-          <span id="editor-status" style="font-size:12px; color:#34d399; font-weight:600;">Ready</span>
+          <span id="editor-status" style="font-size:12px; color:#34d399; font-weight:600;">Formula Engine Ready</span>
         </div>
 
         <div style="display:flex; flex-wrap:wrap; gap:7px; align-items:center;">
@@ -953,23 +925,13 @@
 
       <div class="formula-bar">
         <span class="cell-ref-tag" id="active-cell-ref">A1</span>
-        <input type="text" class="formula-input" id="formula-bar-input" placeholder="Type value or formula (e.g. =SUM(A1:A5))..." />
+        <input type="text" class="formula-input" id="formula-bar-input" placeholder="Type value or formula (e.g. =SUM(A1:A5), =D2*E2, =AVERAGE(B1:B5))..." />
       </div>
 
       <div class="excel-tabs-bar" id="sheet-tabs"></div>
       <div class="grid-scroller" id="table-wrap"></div>
     </div>
   </div>
-
-  <script>
-    window.addEventListener("error", function (ev) {
-      var msg = document.getElementById("auth-msg");
-      if (msg && document.getElementById("login-screen").style.display !== "none") {
-        msg.style.color = "#fb7185";
-        msg.textContent = "Error: " + (ev.message || "Unexpected error");
-      }
-    });
-  </script>
 
   <script type="module">
     import { initializeApp, getApps, deleteApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
@@ -988,7 +950,10 @@
       getFirestore,
       doc,
       getDoc,
-      setDoc
+      setDoc,
+      deleteDoc,
+      collection,
+      getDocs
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     const FIREBASE_CONFIG = {
@@ -1008,6 +973,7 @@
 
     const DEFAULT_ROWS = 200;
     const DEFAULT_COLS = 52;
+    const MAX_FILE_BYTES = 760 * 1024;
 
     let isRegisterMode = false;
     let currentUser = { uid: "", email: "", name: "" };
@@ -1022,6 +988,10 @@
     let currentEditingFile = null;
     let selectedRowIdx = 0;
     let selectedColIdx = 0;
+
+    let sheetRawMatrices = {};
+    let hfInstance = null;
+    let hfSheetIdMap = {};
 
     let fbAuth = null;
     let fbDb = null;
@@ -1048,8 +1018,8 @@
       return found ? found.name : (sections[0] ? sections[0].name : "Section 1");
     }
 
-    function normalizeSectionsAndFiles(rawSections, rawFiles, legacyGroups) {
-      const cleanSecs = DEFAULT_SECTIONS.map((def, idx) => {
+    function normalizeSections(rawSections, legacyGroups) {
+      return DEFAULT_SECTIONS.map((def, idx) => {
         const fromDb = Array.isArray(rawSections) ? rawSections.find(item => item && item.id === def.id) : null;
         if (fromDb && typeof fromDb.name === "string" && fromDb.name.trim()) {
           return { id: def.id, name: fromDb.name.trim() };
@@ -1060,21 +1030,6 @@
         }
         return { ...def };
       });
-
-      const validIds = new Set(cleanSecs.map(s => s.id));
-      const cleanFiles = (Array.isArray(rawFiles) ? rawFiles : []).map(f => {
-        let mappedId = f.sectionId;
-        if (!validIds.has(mappedId) && f.group) {
-          const matchedSec = cleanSecs.find(s => s.name.toLowerCase() === String(f.group).toLowerCase());
-          mappedId = matchedSec ? matchedSec.id : cleanSecs[0].id;
-        }
-        if (!validIds.has(mappedId)) {
-          mappedId = cleanSecs[0].id;
-        }
-        return { ...f, sectionId: mappedId };
-      });
-
-      return { cleanSecs, cleanFiles };
     }
 
     async function initFirebase() {
@@ -1146,26 +1101,15 @@
 
     async function handleAuthSubmit(e) {
       if (e && typeof e.preventDefault === "function") e.preventDefault();
-
       const nameVal = document.getElementById("auth-name").value.trim();
       const emailVal = document.getElementById("auth-email").value.trim().toLowerCase();
       const passVal = document.getElementById("auth-pass").value;
 
-      if (!emailVal) {
-        setAuthMsg("#fb7185", "Please enter your Email ID.");
-        return;
-      }
-      if (isRegisterMode && !nameVal) {
-        setAuthMsg("#fb7185", "Please enter your Full Name.");
-        return;
-      }
-      if (!passVal || passVal.length < 6) {
-        setAuthMsg("#fb7185", "Password must be at least 6 characters.");
-        return;
-      }
+      if (!emailVal) return setAuthMsg("#fb7185", "Please enter your Email ID.");
+      if (isRegisterMode && !nameVal) return setAuthMsg("#fb7185", "Please enter your Full Name.");
+      if (!passVal || passVal.length < 6) return setAuthMsg("#fb7185", "Password must be at least 6 characters.");
 
       setAuthMsg("#7dd3fc", isRegisterMode ? "Creating account..." : "Logging in...");
-
       try {
         if (isRegisterMode) {
           const cred = await createUserWithEmailAndPassword(fbAuth, emailVal, passVal);
@@ -1175,7 +1119,6 @@
             email: emailVal,
             ownerUid: cred.user.uid,
             sections: DEFAULT_SECTIONS,
-            files: [],
             createdAt: Date.now()
           });
           await signOut(fbAuth);
@@ -1209,6 +1152,7 @@
     async function loadUserData() {
       if (!fbDb || !currentUser.uid) return;
       const snap = await getDoc(doc(fbDb, "users", currentUser.uid));
+      let legacyFiles = [];
       if (snap.exists()) {
         const d = snap.data();
         if (d.name) {
@@ -1216,32 +1160,50 @@
           document.getElementById("header-user-name").textContent = d.name;
           document.getElementById("header-avatar").textContent = d.name.charAt(0).toUpperCase() || "U";
         }
-        const norm = normalizeSectionsAndFiles(d.sections, d.files, d.groups);
-        sections = norm.cleanSecs;
-        userFiles = norm.cleanFiles;
+        sections = normalizeSections(d.sections, d.groups);
+        if (Array.isArray(d.files)) legacyFiles = d.files;
       } else {
         sections = DEFAULT_SECTIONS.map(s => ({ ...s }));
-        userFiles = [];
-        await saveUserData();
+        await saveSectionsMeta();
       }
+
+      const filesSnap = await getDocs(collection(fbDb, "users", currentUser.uid, "files"));
+      const subFiles = [];
+      filesSnap.forEach((docItem) => {
+        const fd = docItem.data();
+        if (fd && fd.name) subFiles.push({ ...fd, id: fd.id || docItem.id });
+      });
+
+      if (legacyFiles.length > 0 && subFiles.length === 0) {
+        for (const lf of legacyFiles) {
+          const fid = lf.id || ("f_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7));
+          const mappedSec = sections.some(s => s.id === lf.sectionId) ? lf.sectionId : sections[0].id;
+          const migrated = { ...lf, id: fid, sectionId: mappedSec };
+          await setDoc(doc(fbDb, "users", currentUser.uid, "files", fid), migrated);
+          subFiles.push(migrated);
+        }
+        await setDoc(doc(fbDb, "users", currentUser.uid), { files: [] }, { merge: true });
+      }
+
+      const validIds = new Set(sections.map(s => s.id));
+      userFiles = subFiles
+        .map(f => ({ ...f, sectionId: validIds.has(f.sectionId) ? f.sectionId : sections[0].id }))
+        .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
 
       const secHash = window.location.hash.match(/^#section=(.+)$/);
       if (secHash && secHash[1]) {
         const wantedSec = decodeURIComponent(secHash[1]);
-        if (sections.some(s => s.id === wantedSec)) {
-          activeSectionId = wantedSec;
-        }
+        if (sections.some(s => s.id === wantedSec)) activeSectionId = wantedSec;
       }
-      if (!sections.some(s => s.id === activeSectionId)) {
-        activeSectionId = sections[0].id;
-      }
+      if (!sections.some(s => s.id === activeSectionId)) activeSectionId = sections[0].id;
+
       searchQuery = "";
       document.getElementById("file-search-input").value = "";
       renderAllWorkspaceUI();
 
-      const hashMatch = window.location.hash.match(/^#sheet=(.+)$/);
-      if (hashMatch && hashMatch[1]) {
-        const requestedId = decodeURIComponent(hashMatch[1]);
+      const sheetHash = window.location.hash.match(/^#sheet=(.+)$/);
+      if (sheetHash && sheetHash[1]) {
+        const requestedId = decodeURIComponent(sheetHash[1]);
         const foundFile = userFiles.find(f => f.id === requestedId);
         if (foundFile) {
           activeSectionId = foundFile.sectionId;
@@ -1251,18 +1213,25 @@
       }
     }
 
-    async function saveUserData() {
+    async function saveSectionsMeta() {
       if (!fbDb || !currentUser.uid) return;
       await setDoc(doc(fbDb, "users", currentUser.uid), {
         name: currentUser.name,
         email: currentUser.email,
         ownerUid: currentUser.uid,
         sections,
-        files: userFiles,
         updatedAt: Date.now()
       }, { merge: true });
       document.getElementById("footer-sync-status").textContent =
         "Synced " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    }
+
+    async function saveFileDoc(fileObj) {
+      if (!fbDb || !currentUser.uid || !fileObj || !fileObj.id) return;
+      await setDoc(doc(fbDb, "users", currentUser.uid, "files", fileObj.id), fileObj);
+      await setDoc(doc(fbDb, "users", currentUser.uid), { updatedAt: Date.now() }, { merge: true });
+      document.getElementById("footer-sync-status").textContent =
+        "Saved " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
     }
 
     function openSectionPage(secId, inNewTab = false) {
@@ -1272,9 +1241,7 @@
         return;
       }
       activeSectionId = secId;
-      try {
-        history.replaceState(null, "", `#section=${encodeURIComponent(secId)}`);
-      } catch (e) {}
+      try { history.replaceState(null, "", `#section=${encodeURIComponent(secId)}`); } catch (e) {}
       searchQuery = "";
       document.getElementById("file-search-input").value = "";
       setFeedback("upload-feedback", "", "");
@@ -1297,7 +1264,7 @@
       const newName = document.getElementById("rename-section-input").value.trim();
       if (!newName) return;
       sections = sections.map(s => (s.id === renamingSectionId ? { ...s, name: newName } : s));
-      await saveUserData();
+      await saveSectionsMeta();
       renamingSectionId = null;
       document.getElementById("rename-modal").style.display = "none";
       renderAllWorkspaceUI();
@@ -1310,7 +1277,6 @@
       sections.forEach((sec, idx) => {
         const count = userFiles.filter(f => f.sectionId === sec.id).length;
         const isCurrent = sec.id === activeSectionId;
-
         const card = document.createElement("div");
         card.className = "section-tab-card" + (isCurrent ? " active" : "");
         card.setAttribute("data-sec-idx", String(idx));
@@ -1392,7 +1358,6 @@
         `;
 
         const btns = card.querySelector(".vault-file-btns");
-
         if (isSheet) {
           const openBtn = document.createElement("button");
           openBtn.type = "button";
@@ -1462,9 +1427,8 @@
 
     function base64ToArrayBuffer(base64) {
       const binary = atob(base64);
-      const len = binary.length;
-      const bytes = new Uint8Array(len);
-      for (let i = 0; i < len; i++) bytes[i] = binary.charCodeAt(i);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
       return bytes.buffer;
     }
 
@@ -1484,34 +1448,34 @@
       const file = fileInput.files[0];
       const chosenSectionId = document.getElementById("upload-section-select").value || activeSectionId;
 
-      if (!file) {
-        setFeedback("upload-feedback", "#fb7185", "Pehle ek file choose karein.");
-        return;
+      if (!file) return setFeedback("upload-feedback", "#fb7185", "Pehle ek file choose karein.");
+      if (file.size >= 1024 * 1024) {
+        return setFeedback("upload-feedback", "#fb7185", "Har file 1 MB se kam honi chahiye.");
       }
-      if (file.size > 850000) {
-        setFeedback("upload-feedback", "#fb7185", "File 850 KB se badi hai.");
-        return;
+      if (file.size > MAX_FILE_BYTES) {
+        return setFeedback("upload-feedback", "#fb7185", "Firestore 1MB doc limit ke liye file ~760 KB se kam rakhein.");
       }
 
       setFeedback("upload-feedback", "#7dd3fc", "Uploading...");
       try {
         const buf = await file.arrayBuffer();
-        userFiles.unshift({
+        const createdFile = {
           id: "f_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
           name: file.name,
           mimeType: file.type || "application/octet-stream",
           sectionId: chosenSectionId,
           base64Data: arrayBufferToBase64(buf),
           updatedAt: Date.now()
-        });
-        await saveUserData();
+        };
+        await saveFileDoc(createdFile);
+        userFiles.unshift(createdFile);
         fileInput.value = "";
         updatePickedFileLabel(null);
         activeSectionId = chosenSectionId;
         renderAllWorkspaceUI();
         setFeedback("upload-feedback", "#34d399", `Uploaded to "${getSectionNameById(chosenSectionId)}" ✓`);
       } catch (err) {
-        setFeedback("upload-feedback", "#fb7185", "Upload error: " + (err.message || "Check rules/network"));
+        setFeedback("upload-feedback", "#fb7185", "Upload error: " + (err.message || "Check rules/size"));
       }
     }
 
@@ -1521,12 +1485,21 @@
           const headerRow = new Array(DEFAULT_COLS).fill("");
           headerRow[0] = "Sr No";
           headerRow[1] = "Particulars";
-          headerRow[2] = "Reference";
-          headerRow[3] = "Qty";
-          headerRow[4] = "Rate";
-          headerRow[5] = "Total";
-          headerRow[6] = "Remarks";
+          headerRow[2] = "Qty";
+          headerRow[3] = "Rate";
+          headerRow[4] = "Total";
+          headerRow[5] = "Remarks";
           return headerRow;
+        }
+        if (isTemplate && rIdx === 1) {
+          const row2 = new Array(DEFAULT_COLS).fill("");
+          row2[0] = "1";
+          row2[1] = "Sample Item";
+          row2[2] = "10";
+          row2[3] = "50";
+          row2[4] = "=C2*D2";
+          row2[5] = "Auto Total";
+          return row2;
         }
         return new Array(DEFAULT_COLS).fill("");
       });
@@ -1557,8 +1530,8 @@
         updatedAt: Date.now()
       };
 
+      await saveFileDoc(newFile);
       userFiles.unshift(newFile);
-      await saveUserData();
       renderAllWorkspaceUI();
       setFeedback("create-feedback", "#34d399", `Created "${finalName}" in ${activeSec.name}`);
       openFullExcelEditor(newFile.id);
@@ -1578,13 +1551,65 @@
 
     async function deleteVaultFile(fileId) {
       if (!confirm("Delete this file permanently?")) return;
+      if (fbDb && currentUser.uid) {
+        await deleteDoc(doc(fbDb, "users", currentUser.uid, "files", fileId));
+      }
       userFiles = userFiles.filter(f => f.id !== fileId);
-      await saveUserData();
       renderAllWorkspaceUI();
     }
 
     function getCellRefString(r, c) {
       return `${XLSX.utils.encode_col(c)}${r + 1}`;
+    }
+
+    function parseInputForFormulaEngine(rawStr) {
+      if (rawStr === undefined || rawStr === null) return "";
+      const str = String(rawStr);
+      if (str.startsWith("=")) return str;
+      if (str.trim() !== "" && !isNaN(Number(str.trim()))) {
+        return Number(str.trim());
+      }
+      return str;
+    }
+
+    function rebuildFormulaEngine() {
+      hfSheetIdMap = {};
+      if (!window.HyperFormula || !currentWorkbook) {
+        hfInstance = null;
+        return;
+      }
+
+      const HF = window.HyperFormula.HyperFormula;
+      hfInstance = HF.buildEmpty({ licenseKey: "gpl-v3" });
+
+      currentWorkbook.SheetNames.forEach((sName) => {
+        const matrix = sheetRawMatrices[sName] || buildFullGridMatrix(false);
+        const addedName = hfInstance.addSheet(sName);
+        const sheetId = hfInstance.getSheetId(addedName);
+        hfSheetIdMap[sName] = sheetId;
+
+        const hfRows = matrix.map(row => row.map(cell => parseInputForFormulaEngine(cell)));
+        hfInstance.setSheetContent(sheetId, hfRows);
+      });
+    }
+
+    function getEvaluatedCellDisplay(sName, r, c) {
+      const raw = (sheetRawMatrices[sName] && sheetRawMatrices[sName][r] && sheetRawMatrices[sName][r][c] !== undefined)
+        ? String(sheetRawMatrices[sName][r][c])
+        : "";
+
+      if (!raw.startsWith("=") || !hfInstance || hfSheetIdMap[sName] === undefined) {
+        return { text: raw, isFormula: raw.startsWith("=") };
+      }
+
+      try {
+        const val = hfInstance.getCellValue({ sheet: hfSheetIdMap[sName], col: c, row: r });
+        if (val === null || val === undefined) return { text: "", isFormula: true };
+        if (typeof val === "object" && val.message) return { text: val.message, isFormula: true };
+        return { text: String(val), isFormula: true };
+      } catch (e) {
+        return { text: raw, isFormula: true };
+      }
     }
 
     function openSheetInNewTab(fileId) {
@@ -1603,18 +1628,41 @@
       document.getElementById("editor-section-tag").textContent = getSectionNameById(currentEditingFile.sectionId);
 
       const buf = base64ToArrayBuffer(currentEditingFile.base64Data);
-      currentWorkbook = XLSX.read(buf, { type: "array" });
+      currentWorkbook = XLSX.read(buf, { type: "array", cellFormula: true });
       currentSheetName = currentWorkbook.SheetNames[0] || "Sheet1";
 
-      if (!currentWorkbook.Sheets[currentSheetName]) {
-        currentWorkbook.Sheets[currentSheetName] = XLSX.utils.aoa_to_sheet(buildFullGridMatrix(false));
-      }
+      sheetRawMatrices = {};
+      currentWorkbook.SheetNames.forEach((sName) => {
+        const ws = currentWorkbook.Sheets[sName] || XLSX.utils.aoa_to_sheet(buildFullGridMatrix(false));
+        const rowsAoa = XLSX.utils.sheet_to_json(ws, { header: 1, defval: "" });
+        const totalR = Math.max(rowsAoa.length, DEFAULT_ROWS);
+        const maxCInRow = rowsAoa.reduce((m, r) => Math.max(m, Array.isArray(r) ? r.length : 0), 0);
+        const totalC = Math.max(maxCInRow, DEFAULT_COLS);
 
+        const fullMatrix = Array.from({ length: totalR }, (_, r) => {
+          const arr = Array.from({ length: totalC }, (__, c) => {
+            const addr = XLSX.utils.encode_cell({ r, c });
+            const cellObj = ws[addr];
+            if (cellObj && cellObj.f) {
+              return "=" + String(cellObj.f);
+            }
+            return (rowsAoa[r] && rowsAoa[r][c] !== undefined && rowsAoa[r][c] !== null)
+              ? String(rowsAoa[r][c])
+              : "";
+          });
+          return arr;
+        });
+
+        sheetRawMatrices[sName] = fullMatrix;
+      });
+
+      rebuildFormulaEngine();
       selectedRowIdx = 0;
       selectedColIdx = 0;
       renderSheetTabsBar();
       renderFullSheetGrid();
-      document.getElementById("editor-status").textContent = `Full Grid (${DEFAULT_ROWS} rows × ${DEFAULT_COLS}+ cols)`;
+      document.getElementById("editor-status").textContent =
+        window.HyperFormula ? "Live Formulas Active (=SUM, =AVERAGE, =IF...)" : "Formula Engine Loading...";
     }
 
     function renderSheetTabsBar() {
@@ -1626,7 +1674,6 @@
         b.className = "sheet-tab-chip" + (sName === currentSheetName ? " active" : "");
         b.textContent = sName;
         b.addEventListener("click", () => {
-          syncGridDomToWorkbook();
           currentSheetName = sName;
           renderSheetTabsBar();
           renderFullSheetGrid();
@@ -1635,33 +1682,67 @@
       });
     }
 
+    function updateCellValueAndRecalculate(r, c, newRawVal) {
+      if (!sheetRawMatrices[currentSheetName]) return;
+      const mat = sheetRawMatrices[currentSheetName];
+      while (mat.length <= r) mat.push(new Array(DEFAULT_COLS).fill(""));
+      while (mat[r].length <= c) mat[r].push("");
+      mat[r][c] = newRawVal;
+
+      if (hfInstance && hfSheetIdMap[currentSheetName] !== undefined) {
+        try {
+          hfInstance.setCellContents(
+            { sheet: hfSheetIdMap[currentSheetName], col: c, row: r },
+            [[parseInputForFormulaEngine(newRawVal)]]
+          );
+        } catch (e) {
+          rebuildFormulaEngine();
+        }
+      }
+
+      refreshAllDisplayedCells();
+    }
+
+    function refreshAllDisplayedCells() {
+      const scroller = document.getElementById("table-wrap");
+      const activeEl = document.activeElement;
+      scroller.querySelectorAll("td.grid-cell").forEach(td => {
+        const r = parseInt(td.getAttribute("data-r"), 10);
+        const c = parseInt(td.getAttribute("data-c"), 10);
+        const raw = (sheetRawMatrices[currentSheetName] && sheetRawMatrices[currentSheetName][r] && sheetRawMatrices[currentSheetName][r][c]) || "";
+        const evalRes = getEvaluatedCellDisplay(currentSheetName, r, c);
+
+        if (td === activeEl && String(raw).startsWith("=")) {
+          td.innerText = String(raw);
+        } else {
+          td.innerText = evalRes.text;
+        }
+
+        if (evalRes.isFormula) {
+          td.classList.add("formula-cell");
+        } else {
+          td.classList.remove("formula-cell");
+        }
+      });
+    }
+
     function renderFullSheetGrid() {
-      const ws = currentWorkbook.Sheets[currentSheetName];
-      const rawRows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: "" });
-      const totalRows = Math.max(rawRows.length, DEFAULT_ROWS);
-      const maxColsInSheet = rawRows.reduce(
-        (maxC, r) => Math.max(maxC, Array.isArray(r) ? r.length : 0),
-        0
-      );
-      const totalCols = Math.max(maxColsInSheet, DEFAULT_COLS);
+      const mat = sheetRawMatrices[currentSheetName] || buildFullGridMatrix(false);
+      const totalRows = Math.max(mat.length, DEFAULT_ROWS);
+      const totalCols = Math.max(mat[0] ? mat[0].length : DEFAULT_COLS, DEFAULT_COLS);
 
       const scroller = document.getElementById("table-wrap");
       let html = '<table class="full-sheet" id="full-excel-table"><thead><tr><th class="corner-th">#</th>';
-      for (let c = 0; c < totalCols; c++) {
-        html += `<th class="col-th">${XLSX.utils.encode_col(c)}</th>`;
-      }
+      for (let c = 0; c < totalCols; c++) html += `<th class="col-th">${XLSX.utils.encode_col(c)}</th>`;
       html += "</tr></thead><tbody>";
 
       for (let r = 0; r < totalRows; r++) {
-        const rowArr = Array.isArray(rawRows[r]) ? rawRows[r] : [];
         html += `<tr><td class="row-th">${r + 1}</td>`;
         for (let c = 0; c < totalCols; c++) {
-          const val = rowArr[c] !== undefined && rowArr[c] !== null ? String(rowArr[c]) : "";
-          const escaped = val
-            .replace(/&/g, "&amp;")
-            .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;");
-          html += `<td class="grid-cell" contenteditable="true" data-r="${r}" data-c="${c}">${escaped}</td>`;
+          const evalRes = getEvaluatedCellDisplay(currentSheetName, r, c);
+          const escaped = evalRes.text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+          const cls = evalRes.isFormula ? "grid-cell formula-cell" : "grid-cell";
+          html += `<td class="${cls}" contenteditable="true" data-r="${r}" data-c="${c}">${escaped}</td>`;
         }
         html += "</tr>";
       }
@@ -1676,7 +1757,17 @@
           selectedRowIdx = parseInt(td.getAttribute("data-r"), 10);
           selectedColIdx = parseInt(td.getAttribute("data-c"), 10);
           refTag.textContent = getCellRefString(selectedRowIdx, selectedColIdx);
-          formulaInput.value = td.innerText;
+          const raw = (sheetRawMatrices[currentSheetName] && sheetRawMatrices[currentSheetName][selectedRowIdx] && sheetRawMatrices[currentSheetName][selectedRowIdx][selectedColIdx]) || "";
+          formulaInput.value = String(raw);
+          if (String(raw).startsWith("=")) {
+            td.innerText = String(raw);
+          }
+        });
+
+        td.addEventListener("blur", () => {
+          const r = parseInt(td.getAttribute("data-r"), 10);
+          const c = parseInt(td.getAttribute("data-c"), 10);
+          updateCellValueAndRecalculate(r, c, td.innerText);
         });
 
         td.addEventListener("input", () => {
@@ -1694,9 +1785,11 @@
           let nextCell = null;
           if (e.key === "Enter" && !e.shiftKey) {
             e.preventDefault();
+            updateCellValueAndRecalculate(r, c, td.innerText);
             nextCell = scroller.querySelector(`td.grid-cell[data-r="${r + 1}"][data-c="${c}"]`);
           } else if (e.key === "Tab") {
             e.preventDefault();
+            updateCellValueAndRecalculate(r, c, td.innerText);
             const step = e.shiftKey ? -1 : 1;
             nextCell = scroller.querySelector(`td.grid-cell[data-r="${r}"][data-c="${c + step}"]`);
           }
@@ -1704,86 +1797,107 @@
         });
       });
 
-      formulaInput.oninput = () => {
-        const activeTd = scroller.querySelector(
-          `td.grid-cell[data-r="${selectedRowIdx}"][data-c="${selectedColIdx}"]`
-        );
-        if (activeTd) activeTd.innerText = formulaInput.value;
+      formulaInput.onkeydown = (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          updateCellValueAndRecalculate(selectedRowIdx, selectedColIdx, formulaInput.value);
+          const activeTd = scroller.querySelector(
+            `td.grid-cell[data-r="${selectedRowIdx}"][data-c="${selectedColIdx}"]`
+          );
+          if (activeTd) activeTd.focus();
+        }
       };
 
       const firstCell = scroller.querySelector(`td.grid-cell[data-r="0"][data-c="0"]`);
       if (firstCell) {
         refTag.textContent = "A1";
-        formulaInput.value = firstCell.innerText;
+        formulaInput.value = String((sheetRawMatrices[currentSheetName] && sheetRawMatrices[currentSheetName][0] && sheetRawMatrices[currentSheetName][0][0]) || "");
       }
     }
 
-    function syncGridDomToWorkbook() {
-      const table = document.getElementById("full-excel-table");
-      if (!table) return;
-      const rowsMatrix = [];
-      table.querySelectorAll("tbody tr").forEach(tr => {
-        const rowVals = [];
-        tr.querySelectorAll("td.grid-cell").forEach(td => rowVals.push(td.innerText));
-        rowsMatrix.push(rowVals);
+    function syncMatricesToWorkbook() {
+      currentWorkbook.SheetNames.forEach((sName) => {
+        const rawMat = sheetRawMatrices[sName] || buildFullGridMatrix(false);
+        const ws = XLSX.utils.aoa_to_sheet(
+          rawMat.map(row => row.map(v => {
+            const s = String(v ?? "");
+            if (!s.startsWith("=") && s.trim() !== "" && !isNaN(Number(s.trim()))) {
+              return Number(s.trim());
+            }
+            return s;
+          }))
+        );
+
+        rawMat.forEach((row, r) => {
+          row.forEach((v, c) => {
+            const s = String(v ?? "");
+            if (s.startsWith("=") && s.length > 1) {
+              const addr = XLSX.utils.encode_cell({ r, c });
+              if (!ws[addr]) ws[addr] = { t: "n", v: 0 };
+              ws[addr].f = s.slice(1);
+              const evalRes = getEvaluatedCellDisplay(sName, r, c);
+              if (evalRes.text !== "" && !isNaN(Number(evalRes.text))) {
+                ws[addr].t = "n";
+                ws[addr].v = Number(evalRes.text);
+              } else {
+                ws[addr].t = "s";
+                ws[addr].v = evalRes.text;
+              }
+            }
+          });
+        });
+
+        currentWorkbook.Sheets[sName] = ws;
       });
-      currentWorkbook.Sheets[currentSheetName] = XLSX.utils.aoa_to_sheet(rowsMatrix);
     }
 
     function addSheetTabToWorkbook() {
-      syncGridDomToWorkbook();
       const nextIdx = currentWorkbook.SheetNames.length + 1;
       let tabName = "Sheet" + nextIdx;
-      while (currentWorkbook.Sheets[tabName]) {
-        tabName = "Sheet" + (Math.floor(Math.random() * 900) + 100);
-      }
-      currentWorkbook.Sheets[tabName] = XLSX.utils.aoa_to_sheet(buildFullGridMatrix(false));
+      while (currentWorkbook.Sheets[tabName]) tabName = "Sheet" + (Math.floor(Math.random() * 900) + 100);
+      sheetRawMatrices[tabName] = buildFullGridMatrix(false);
+      currentWorkbook.Sheets[tabName] = XLSX.utils.aoa_to_sheet(sheetRawMatrices[tabName]);
       currentWorkbook.SheetNames.push(tabName);
       currentSheetName = tabName;
+      rebuildFormulaEngine();
       renderSheetTabsBar();
       renderFullSheetGrid();
     }
 
     function appendMoreRows() {
-      syncGridDomToWorkbook();
-      const data = XLSX.utils.sheet_to_json(currentWorkbook.Sheets[currentSheetName], { header: 1, defval: "" });
-      const colCount = Math.max(data[0] ? data[0].length : DEFAULT_COLS, DEFAULT_COLS);
-      for (let i = 0; i < 25; i++) data.push(new Array(colCount).fill(""));
-      currentWorkbook.Sheets[currentSheetName] = XLSX.utils.aoa_to_sheet(data);
+      const mat = sheetRawMatrices[currentSheetName] || buildFullGridMatrix(false);
+      const colCount = Math.max(mat[0] ? mat[0].length : DEFAULT_COLS, DEFAULT_COLS);
+      for (let i = 0; i < 25; i++) mat.push(new Array(colCount).fill(""));
+      rebuildFormulaEngine();
       renderFullSheetGrid();
     }
 
     function appendMoreCols() {
-      syncGridDomToWorkbook();
-      const data = XLSX.utils.sheet_to_json(currentWorkbook.Sheets[currentSheetName], { header: 1, defval: "" });
-      const rowCount = Math.max(data.length, DEFAULT_ROWS);
-      for (let r = 0; r < rowCount; r++) {
-        if (!Array.isArray(data[r])) data[r] = [];
-        for (let k = 0; k < 6; k++) data[r].push("");
+      const mat = sheetRawMatrices[currentSheetName] || buildFullGridMatrix(false);
+      for (let r = 0; r < mat.length; r++) {
+        for (let k = 0; k < 6; k++) mat[r].push("");
       }
-      currentWorkbook.Sheets[currentSheetName] = XLSX.utils.aoa_to_sheet(data);
+      rebuildFormulaEngine();
       renderFullSheetGrid();
     }
 
     async function saveWorkbookToVault() {
-      syncGridDomToWorkbook();
+      syncMatricesToWorkbook();
       const outBuf = XLSX.write(currentWorkbook, { bookType: "xlsx", type: "array" });
       currentEditingFile.base64Data = arrayBufferToBase64(outBuf);
       currentEditingFile.updatedAt = Date.now();
-      await saveUserData();
+      await saveFileDoc(currentEditingFile);
       renderAllWorkspaceUI();
-      document.getElementById("editor-status").textContent = "Saved ✓";
+      document.getElementById("editor-status").textContent = "Saved with Formulas ✓";
     }
 
     function downloadActiveWorkbook() {
-      syncGridDomToWorkbook();
+      syncMatricesToWorkbook();
       XLSX.writeFile(currentWorkbook, currentEditingFile.name);
     }
 
-    // Bindings
     document.getElementById("auth-form").addEventListener("submit", handleAuthSubmit);
     document.getElementById("toggle-auth-link").addEventListener("click", toggleAuthMode);
-
     document.getElementById("edit-active-section-name-btn").addEventListener("click", () => openRenameModal(activeSectionId));
     document.getElementById("close-rename-btn").addEventListener("click", () => {
       renamingSectionId = null;
@@ -1795,10 +1909,7 @@
     });
     document.getElementById("save-rename-btn").addEventListener("click", confirmRenameSection);
     document.getElementById("rename-section-input").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        confirmRenameSection();
-      }
+      if (e.key === "Enter") { e.preventDefault(); confirmRenameSection(); }
     });
 
     document.getElementById("upload-file-btn").addEventListener("click", handleFileUpload);
@@ -1860,7 +1971,6 @@
     });
 
     document.getElementById("logout-btn").addEventListener("click", handleLogout);
-
     document.getElementById("add-sheet-tab-btn").addEventListener("click", addSheetTabToWorkbook);
     document.getElementById("add-row-btn").addEventListener("click", appendMoreRows);
     document.getElementById("add-col-btn").addEventListener("click", appendMoreCols);
